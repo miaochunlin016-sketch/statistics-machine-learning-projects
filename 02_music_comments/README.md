@@ -162,16 +162,31 @@ Generates over ten charts: song count by language, average comment count by lang
 
 Collection feeds HDFS, HDFS feeds cleaning and conversion, then analysis runs descriptive statistics and hypothesis tests, followed by clustering and regression, then visualization produces the charts and the report. Large-scale aggregation is delegated to PySpark at the analysis stage.
 
-## 8. Expected Findings
+## 8. Results
 
-These are hypotheses to be tested, not established results. Section 8.2 lists the caveats that limit how far they can be generalised.
+Results below come from the bundled 100-song sample: Chinese 24, English 23, Japanese 19, Korean 19, Cantonese 14, other 1. Averages in the millions reflect the synthetic sample used for the demo, not a full crawl.
 
-1. Chinese-language songs receive the highest comment counts, reflecting a user base concentrated in mainland China
-2. Comment volume differs significantly across languages, with the ANOVA expected to return p < 0.05
-3. Cantonese classics maintain steadily high engagement, with comment threads on legacy bands still growing
-4. K-pop songs show fast-growing comment activity driven by fandom culture
+### 8.1 Comment volume by language
 
-### 8.1 Operational Recommendations
+- Chinese: mean 1,896,144, median 1,876,543
+- Cantonese: mean 1,843,708, median 1,765,432
+- Korean: mean 1,794,024, median 1,765,432
+- English: mean 1,403,911, median 1,432,109
+- Japanese: mean 1,353,935, median 1,321,098
+- Other: mean 1,256,987, n = 1, so it is excluded from the group comparison
+
+Chinese songs lead on average comment volume, followed by Cantonese and Korean; Japanese and English trail.
+
+### 8.2 Hypothesis testing
+
+- One-way ANOVA across languages: F = 7.20, p = 0.00001, so the null of equal means is rejected and comment volume differs significantly by language
+- Chi-square test of independence between language and comment_level: p < 0.01, so the two are not independent
+
+### 8.3 Regression and what it actually shows
+
+The random forest reports hot_comments as the dominant predictor, contributing 90.1 percent of feature importance. Because hot_comments is a subset of comment_count, the model is largely reproducing the target from a component of itself rather than explaining comment volume through language. This means the regression cannot answer question 4 as posed. A defensible model would use only exogenous features such as language, duration and play_count, and should be reported on a larger sample.
+
+### 8.4 Operational Recommendations
 
 1. Content operations: recommend more high-quality Chinese-language tracks to improve retention
 2. Internationalisation: run themed campaigns targeting Japanese and Korean music listeners
@@ -179,13 +194,14 @@ These are hypotheses to be tested, not established results. Section 8.2 lists th
 4. Personalisation: incorporate language preference into the recommendation model
 5. Licensing: prioritise investment in languages with strong comment activity
 
-### 8.2 Limitations
+### 8.5 Limitations
 
-1. The collection window is limited, so results may not reflect current behaviour
+1. The demonstration runs on 100 sample records, which is far below platform scale; the direction of the results should be re-validated on a 10,000-record crawl
 2. Language labels come from playlist metadata rather than per-song detection, so mislabeling is possible
 3. Release date, artist popularity and other confounders are not controlled for
 4. Comment volume is partly driven by platform recommendation algorithms rather than user preference alone
-5. In the regression, hot_comments is a component of comment_count, which risks information leakage; language alone should be evaluated as a separate model
+5. The regression suffers from information leakage through hot_comments, so its R-squared is not comparable across models
+
 
 ## 9. Environment
 
