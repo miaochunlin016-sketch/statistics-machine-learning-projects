@@ -1,254 +1,198 @@
-# 网易云音乐评论数量与歌曲语种关系分析
+# Comment Volume and Song Language: A Study of NetEase Cloud Music
 
-## 一、项目背景与分析思路
+## 1. Background and Approach
 
-### 1.1 研究背景
-网易云音乐作为国内领先的音乐流媒体平台，拥有独特的评论文化。不同语种的歌曲在平台上的用户互动程度存在差异，本研究旨在通过数据分析方法，探究歌曲语种与评论数量之间的关系。
+### 1.1 Background
 
-### 1.2 分析需求
-- 了解不同语种歌曲的评论数量分布特征
-- 探究语种因素对用户评论行为的影响程度
-- 为音乐平台的内容运营提供数据支持
+NetEase Cloud Music is one of the leading music streaming platforms in China and has developed a distinctive comment culture. Songs in different languages show different levels of user engagement, and this project applies statistical methods to examine the relationship between a song's language and the number of comments it receives.
 
-### 1.3 核心问题
-1. 不同语种歌曲的平均评论数量是否存在显著差异？
-2. 哪种语种的歌曲最受用户欢迎（评论互动最多）？
-3. 语种与评论数量之间是否存在统计学上的显著相关性？
-4. 如何基于语种特征预测歌曲的评论热度？
+### 1.2 Requirements
 
-### 1.4 主要功能
-- **数据采集**：Python爬虫自动采集网易云音乐数据
-- **数据存储**：HDFS分布式存储，支持大规模数据
-- **数据处理**：清洗、转换、编码、特征工程
-- **数据分析**：统计分析、假设检验、聚类、回归
-- **数据可视化**：10+交互式图表展示分析结果
-- **并行计算**：Spark加速大数据处理
+- Characterize the distribution of comment volume across languages
+- Quantify how much language explains differences in commenting behaviour
+- Provide data support for content operations on music platforms
 
-### 1.5 算法与方法
-| 分析类型 | 使用方法 |
-|---------|---------|
-| 描述统计 | 均值、中位数、标准差、分位数 |
-| 相关分析 | Pearson相关、Spearman秩相关 |
-| 假设检验 | 单因素ANOVA、卡方检验、t检验 |
-| 聚类分析 | K-Means聚类 |
-| 回归分析 | 线性回归、随机森林回归 |
+### 1.3 Core Questions
 
-### 1.6 成果呈现
-- 交互式可视化图表（Pyecharts HTML）
-- 统计分析报告（Markdown）
-- 数据处理日志
-- 管理决策建议
+1. Do average comment counts differ significantly across song languages?
+2. Which language attracts the most comments?
+3. Is the relationship between language and comment volume statistically significant?
+4. Can song language be used to predict comment popularity?
 
----
+### 1.4 Main Features
 
-## 二、项目结构
+- Data collection: a Python crawler that collects song and comment metadata from NetEase Cloud Music
+- Storage: HDFS for distributed storage of large-scale data
+- Processing: cleaning, type conversion, encoding, feature engineering
+- Analysis: descriptive statistics, hypothesis testing, clustering, regression
+- Visualization: more than ten interactive charts
+- Parallel computing: PySpark for large-scale aggregation
 
-```
-netease_music_analysis/
-├── data/                        # 数据存储
-│   ├── sample_data.csv          # 示例数据（100条）
-│   ├── raw/                     # 原始采集数据
-│   └── processed/               # 处理后数据
-├── crawler/                     # 数据采集模块
-│   ├── __init__.py
-│   └── netease_spider.py        # 网易云爬虫
-├── processing/                  # 数据处理模块
-│   ├── __init__.py
-│   └── data_processor.py        # 数据清洗与转换
-├── analysis/                    # 数据分析模块
-│   ├── __init__.py
-│   └── analyzer.py              # 统计分析与挖掘
-├── visualization/               # 可视化模块
-│   ├── __init__.py
-│   └── visualizer.py            # 图表生成（10+图表）
-├── spark_jobs/                  # Spark并行计算
-│   ├── __init__.py
-│   └── spark_analysis.py        # Spark分析任务
-├── output/                      # 输出目录
-│   ├── charts/                  # 图表文件
-│   └── reports/                 # 分析报告
-├── hdfs_operations.py           # HDFS操作模块
-├── main.py                      # 主程序入口
-├── requirements.txt             # 依赖包
-└── README.md                    # 项目说明
-```
+### 1.5 Methods
 
----
+| Analysis               | Method                                                         |
+| ---------------------- | -------------------------------------------------------------- |
+| Descriptive statistics | mean, median, standard deviation, quantiles                    |
+| Correlation            | Pearson and Spearman correlation                               |
+| Hypothesis testing     | one-way ANOVA, chi-square independence test, two-sample t-test |
+| Clustering             | K-Means                                                        |
+| Regression             | linear regression, random forest regression                    |
 
-## 三、技术栈
+### 1.6 Deliverables
 
-| 模块 | 技术/工具 |
-|------|----------|
-| 数据采集 | Python requests, PyCryptodome |
-| 数据存储 | HDFS (Hadoop分布式文件系统) |
-| 数据处理 | Pandas, NumPy, Scikit-learn |
-| 数据分析 | SciPy, Scikit-learn |
-| 数据可视化 | Pyecharts, Matplotlib, Seaborn |
-| 并行计算 | PySpark |
+- Interactive charts exported as Pyecharts HTML
+- Markdown analysis reports
+- Processing logs
+- Operational recommendations
 
----
+## 2. Project Structure
 
-## 四、数据字段说明（12个字段）
+- crawler/: netease_spider.py, the crawler for NetEase Cloud Music
+- processing/: data_processor.py, cleaning, conversion and encoding
+- analysis/: analyzer.py, descriptive statistics, hypothesis tests, clustering and regression
+- visualization/: visualizer.py, generation of more than ten charts
+- spark_jobs/: spark_analysis.py, PySpark aggregation, correlation and clustering
+- hdfs_simulation/: a local HDFS-style directory layout with raw and output folders
+- docs/: six design and reporting documents, from requirements analysis to summary
+- main.py: entry point that runs collection, processing, analysis and visualization in sequence
+- run_demo.py: demo pipeline over sample data
+- hdfs_demo.py: HDFS simulation demo
+- hdfs_operations.py: HDFS upload, download and directory operations
+- requirements.txt: dependency list
 
-| 序号 | 字段名 | 说明 | 类型 |
-|-----|--------|------|------|
-| 1 | song_id | 歌曲唯一标识 | int |
-| 2 | song_name | 歌曲名称 | string |
-| 3 | artist | 歌手/艺人 | string |
-| 4 | album | 所属专辑 | string |
-| 5 | language | 语种（华语/英语/日语/韩语/粤语/其他） | string |
-| 6 | comment_count | 评论总数 | int |
-| 7 | hot_comments | 热门评论数 | int |
-| 8 | play_count | 播放次数 | int |
-| 9 | duration | 歌曲时长(毫秒) | int |
-| 10 | publish_date | 发布时间戳 | long |
-| 11 | like_count | 点赞数 | int |
-| 12 | genre | 音乐流派 | string |
+Raw and processed datasets are not included in this repository. See section 5 for how to regenerate them.
 
----
+## 3. Tech Stack
 
-## 五、快速开始
+| Layer              | Tools                                 |
+| ------------------ | ------------------------------------- |
+| Collection         | Python requests, PyCryptodome         |
+| Storage            | HDFS (Hadoop Distributed File System) |
+| Processing         | pandas, NumPy, scikit-learn           |
+| Analysis           | SciPy, scikit-learn                   |
+| Visualization      | Pyecharts, Matplotlib, Seaborn        |
+| Parallel computing | PySpark                               |
 
-### 5.1 安装依赖
-```bash
-pip install -r requirements.txt
-```
+## 4. Data Fields
 
-### 5.2 运行分析
-```bash
-python main.py
-```
+| No. | Field         | Description                                          | Type   |
+| --- | ------------- | ---------------------------------------------------- | ------ |
+| 1   | song_id       | unique song identifier                               | int    |
+| 2   | song_name     | song title                                           | string |
+| 3   | artist        | artist                                               | string |
+| 4   | album         | album                                                | string |
+| 5   | language      | Chinese, English, Japanese, Korean, Cantonese, other | string |
+| 6   | comment_count | total number of comments                             | int    |
+| 7   | hot_comments  | number of hot comments                               | int    |
+| 8   | play_count    | play count                                           | int    |
+| 9   | duration      | duration in milliseconds                             | int    |
+| 10  | publish_date  | release timestamp                                    | long   |
+| 11  | like_count    | number of likes                                      | int    |
+| 12  | genre         | music genre                                          | string |
 
-### 5.3 使用示例数据测试
-```python
-from processing.data_processor import DataProcessor
-from analysis.analyzer import DataAnalyzer
-from visualization.visualizer import DataVisualizer
+## 5. Quick Start
 
-# 数据处理
-processor = DataProcessor()
-df = processor.process('data/sample_data.csv', 'data/processed/processed_data.csv')
+Install dependencies:
 
-# 数据分析
-analyzer = DataAnalyzer(df)
-results = analyzer.run_full_analysis()
+    pip install -r requirements.txt
 
-# 可视化
-visualizer = DataVisualizer(df)
-visualizer.generate_all_charts()
-```
+Run the full pipeline:
 
----
+    python main.py
 
-## 六、模块功能详解
+Use the modules directly on your own data:
 
-### 6.1 数据采集 (crawler/)
-- 网易云音乐API数据采集
-- 支持按语种歌单批量爬取
-- 自动语种检测
-- 反爬虫策略（随机延时）
+    from processing.data_processor import DataProcessor
+    from analysis.analyzer import DataAnalyzer
+    from visualization.visualizer import DataVisualizer
+    
+    processor = DataProcessor()
+    df = processor.process('data/raw/netease_songs_raw.csv', 'data/processed/netease_songs_processed.csv')
+    
+    analyzer = DataAnalyzer(df)
+    results = analyzer.run_full_analysis()
+    
+    visualizer = DataVisualizer(df)
+    visualizer.generate_all_charts()
 
-### 6.2 数据处理 (processing/)
-- **数据清洗**：缺失值填充、异常值处理、去重
-- **数据转换**：类型转换、时间戳处理、归一化
-- **编码处理**：标签编码、独热编码、顺序编码
-- **特征工程**：评论率、热评比例、评论等级分箱
+## 6. Modules
 
-### 6.3 数据分析 (analysis/)
-- **描述性统计**：各语种评论数的均值、中位数、标准差
-- **相关性分析**：Pearson/Spearman相关系数
-- **假设检验**：ANOVA方差分析、卡方独立性检验
-- **聚类分析**：K-Means歌曲聚类
-- **回归分析**：线性回归、随机森林预测
+### 6.1 Collection (crawler/)
 
-### 6.4 数据可视化 (visualization/)
-生成10+图表：
-1. 各语种歌曲数量柱状图
-2. 各语种平均评论数柱状图
-3. 语种分布饼图
-4. 评论数分布箱线图
-5. 评论数与播放数散点图
-6. 评论数年度趋势折线图
-7. 语种与评论等级热力图
-8. 多维度对比雷达图
-9. 评论等级漏斗图
-10. 热门歌手词云
-11. 评论数分布直方图(Matplotlib)
-12. 相关性热力图(Matplotlib)
-13. 小提琴图(Matplotlib)
+- Calls the NetEase Cloud Music API to collect song metadata
+- Supports batch collection by language-specific playlists
+- Assigns a language label to each song
+- Uses randomised delays to reduce the risk of rate limiting
 
-### 6.5 HDFS存储 (hdfs_operations.py)
-- 文件上传/下载
-- 目录创建/删除
-- Spark读写HDFS数据
+### 6.2 Processing (processing/)
 
-### 6.6 Spark并行计算 (spark_jobs/)
-- 并行数据清洗
-- 并行统计聚合
-- 并行聚类分析
-- 窗口函数分析
+- Cleaning: median imputation for numeric fields, mode imputation for categorical fields, duplicate removal on song_id, and IQR clipping for comment_count, play_count and duration
+- Conversion: millisecond timestamps to datetime with derived publish_year and publish_month, duration to minutes
+- Encoding: label encoding for language and artist, one-hot encoding for language, ordinal encoding for comment levels
+- Feature engineering: comment_rate (comments per play), hot_comment_ratio, like_comment_ratio, and a five-bin comment_level
 
+### 6.3 Analysis (analysis/)
 
----
+- Descriptive statistics per language: count, mean, median, standard deviation, min, max
+- Distribution diagnostics: skewness, kurtosis, coefficient of variation and a normality test
+- Correlation: Pearson and Spearman between encoded language and comment_count
+- Hypothesis testing: one-way ANOVA across languages, chi-square test of independence between language and comment_level, two-sample t-test between Chinese and English songs
+- Clustering: K-Means over comment_count, hot_comments and duration, with the language distribution of each cluster
+- Regression: linear regression and random forest regressing comment_count on encoded language, duration and hot_comments, reported with R-squared and RMSE
 
-## 七、分析流程
+### 6.4 Visualization (visualization/)
 
-```
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  数据采集   │───▶│  HDFS存储   │───▶│  数据处理   │
-│  (爬虫)     │    │  (分布式)   │    │  (清洗转换) │
-└─────────────┘    └─────────────┘    └─────────────┘
-                                            │
-                                            ▼
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  结论报告   │◀───│  数据可视化 │◀───│  数据分析   │
-│  (建议)     │    │  (10+图表)  │    │  (统计挖掘) │
-└─────────────┘    └─────────────┘    └─────────────┘
-                                            │
-                                            ▼
-                                    ┌─────────────┐
-                                    │  Spark并行  │
-                                    │  (加速计算) │
-                                    └─────────────┘
-```
+Generates over ten charts: song count by language, average comment count by language, language share pie chart, comment count box plots, comment count against play count, comment trend by year, language by comment level heatmap, multi-dimensional radar chart, comment level funnel, artist word cloud, plus Matplotlib histograms, correlation heatmaps and violin plots.
 
----
+### 6.5 HDFS (hdfs_operations.py)
 
-## 八、预期结论与管理建议
+- Upload and download files between the local filesystem and HDFS
+- Create and remove directories
+- Bridge Spark jobs to HDFS input and output paths
 
-### 8.1 预期发现
-基于数据分析，预期可以得出以下结论：
-1. **华语歌曲评论数最高**：由于平台用户以中国用户为主
-2. **语种与评论数存在显著相关**：ANOVA检验p值<0.05
-3. **粤语经典歌曲评论活跃**：Beyond等经典乐队歌曲评论持续增长
-4. **K-Pop歌曲评论增长快**：韩流文化影响下的用户互动活跃
+### 6.6 Parallel computing (spark_jobs/)
 
-### 8.2 管理决策建议
-1. **内容运营**：增加华语优质歌曲推荐，提升用户粘性
-2. **国际化策略**：针对日韩歌曲用户群体，开展专题活动
-3. **社区建设**：利用评论文化优势，打造音乐社交生态
-4. **个性化推荐**：结合用户语种偏好，优化推荐算法
-5. **版权投入**：重点投入评论活跃度高的语种版权
+- Parallel cleaning with deduplication, null filling and 99th-percentile outlier filtering
+- Grouped aggregation by language using approx percentile for the median
+- Correlation matrix through Spark ML
+- Distributed K-Means clustering
+- Window functions ranking the top ten songs per language by comment count
 
-### 8.3 研究局限
-1. 数据采集时间有限，可能存在时效性问题
-2. 语种判断基于简单规则，可能存在误差
-3. 未考虑歌曲发布时间、歌手知名度等混淆因素
-4. 评论数受平台推荐算法影响
+## 7. Pipeline
 
----
+Collection feeds HDFS, HDFS feeds cleaning and conversion, then analysis runs descriptive statistics and hypothesis tests, followed by clustering and regression, then visualization produces the charts and the report. Large-scale aggregation is delegated to PySpark at the analysis stage.
 
-## 九、运行环境要求
+## 8. Expected Findings
 
-- Python 3.8+
-- Hadoop 3.x (HDFS)
-- Spark 3.x
-- 内存 8GB+
+These are hypotheses to be tested, not established results. Section 8.2 lists the caveats that limit how far they can be generalised.
 
----
+1. Chinese-language songs receive the highest comment counts, reflecting a user base concentrated in mainland China
+2. Comment volume differs significantly across languages, with the ANOVA expected to return p < 0.05
+3. Cantonese classics maintain steadily high engagement, with comment threads on legacy bands still growing
+4. K-pop songs show fast-growing comment activity driven by fandom culture
 
-## 十、作者信息
+### 8.1 Operational Recommendations
 
-- 项目名称：网易云音乐评论数量与歌曲语种关系分析
-- 分析主题：文本挖掘与用户行为分析
-- 数据来源：网易云音乐平台（自行采集）
+1. Content operations: recommend more high-quality Chinese-language tracks to improve retention
+2. Internationalisation: run themed campaigns targeting Japanese and Korean music listeners
+3. Community: build on the platform's comment culture to strengthen social features
+4. Personalisation: incorporate language preference into the recommendation model
+5. Licensing: prioritise investment in languages with strong comment activity
+
+### 8.2 Limitations
+
+1. The collection window is limited, so results may not reflect current behaviour
+2. Language labels come from playlist metadata rather than per-song detection, so mislabeling is possible
+3. Release date, artist popularity and other confounders are not controlled for
+4. Comment volume is partly driven by platform recommendation algorithms rather than user preference alone
+5. In the regression, hot_comments is a component of comment_count, which risks information leakage; language alone should be evaluated as a separate model
+
+## 9. Environment
+
+Python 3.8+, Hadoop 3.x (HDFS), Spark 3.x, 8 GB RAM or more.
+
+## 10. About
+
+- Project: comment volume and song language in NetEase Cloud Music
+- Theme: user behaviour analysis on music platforms
+- Data source: collected from the NetEase Cloud Music platform
